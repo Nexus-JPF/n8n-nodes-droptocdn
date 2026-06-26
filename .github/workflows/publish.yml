@@ -46,6 +46,17 @@ jobs:
           if [ -n "$NPM_TOKEN" ]; then
             npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
           fi
-          npm publish --provenance --access public
+          for attempt in 1 2 3 4 5; do
+            echo "Publish attempt ${attempt}/5..."
+            if npm publish --provenance --access public; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 5 ]; then
+              echo "Publish failed (often transient Sigstore/rekor outage). Retrying in 30s..."
+              sleep 30
+            fi
+          done
+          echo "Publish failed after 5 attempts."
+          exit 1
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

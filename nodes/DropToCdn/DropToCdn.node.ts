@@ -129,9 +129,6 @@ export class DropToCdn implements INodeType {
 				displayName: 'Retention (Days)',
 				name: 'retentionDays',
 				type: 'number',
-				typeOptions: {
-					minValue: 1,
-				},
 				default: '',
 				displayOptions: {
 					show: {
@@ -139,7 +136,8 @@ export class DropToCdn implements INodeType {
 						operation: ['upload'],
 					},
 				},
-				description: 'How long to keep the file in days. Uses your plan default if omitted.',
+				description:
+					'Paid plans only. Leave empty to use your plan default (30 days on Free).',
 			},
 			{
 				displayName: 'Never Expire',
@@ -185,7 +183,13 @@ export class DropToCdn implements INodeType {
 							'binaryPropertyName',
 							itemIndex,
 						) as string;
-						const retentionDays = this.getNodeParameter('retentionDays', itemIndex) as number;
+						const rawRetentionDays = this.getNodeParameter('retentionDays', itemIndex);
+						const retentionDays =
+							typeof rawRetentionDays === 'number' &&
+							Number.isFinite(rawRetentionDays) &&
+							rawRetentionDays > 0
+								? rawRetentionDays
+								: undefined;
 						const neverExpire = this.getNodeParameter('neverExpire', itemIndex) as boolean;
 
 						const binaryData = this.helpers.assertBinaryData(itemIndex, binaryPropertyName);
@@ -200,7 +204,7 @@ export class DropToCdn implements INodeType {
 							},
 						];
 
-						if (retentionDays) {
+						if (retentionDays !== undefined) {
 							parts.push({ name: 'retention_days', value: String(retentionDays) });
 						}
 						if (neverExpire) {
