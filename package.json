@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-droptocdn",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Upload files to Drop to CDN and get instant public CDN URLs",
   "license": "MIT",
   "homepage": "https://droptocdn.com",
@@ -26,11 +26,13 @@
     "copy:assets": "mkdir -p dist/nodes/DropToCdn && cp nodes/DropToCdn/*.svg nodes/DropToCdn/*.json dist/nodes/DropToCdn/",
     "lint": "eslint credentials nodes",
     "lint:fix": "eslint credentials nodes --fix",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && node --test \"dist/**/*.test.js\""
   },
   "files": [
     "dist/credentials",
     "dist/nodes",
+    "!dist/**/*.test.*",
     "README.md"
   ],
   "publishConfig": {

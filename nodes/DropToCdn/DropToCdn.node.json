@@ -6,12 +6,12 @@
   "resources": {
     "credentialDocumentation": [
       {
-        "url": "https://github.com/Nexus-JPF/droptocdn/blob/main/docs/integrations/n8n.md#credentials"
+        "url": "https://droptocdn.com/integrations/n8n"
       }
     ],
     "primaryDocumentation": [
       {
-        "url": "https://github.com/Nexus-JPF/droptocdn/blob/main/docs/integrations/n8n.md"
+        "url": "https://droptocdn.com/integrations/n8n"
       }
     ]
   }

@@ -4,9 +4,9 @@ import type {
 	INodeExecutionData,
 	INodeType,
 	INodeTypeDescription,
-	JsonObject,
 } from 'n8n-workflow';
-import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
+import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
+import { toNodeApiError } from './api-error';
 
 const BASE_URL = 'https://api.droptocdn.com/v1';
 
@@ -137,7 +137,7 @@ export class DropToCdn implements INodeType {
 					},
 				},
 				description:
-					'Paid plans only. Leave empty to use your plan default (30 days on Free).',
+					'Paid plans only. Leave empty to use your plan default (7 days on Free).',
 			},
 			{
 				displayName: 'Never Expire',
@@ -276,20 +276,21 @@ export class DropToCdn implements INodeType {
 					});
 				}
 			} catch (error) {
+				// Shape the error first so continue-on-fail reports the same text as a thrown one.
+				const failure =
+					error instanceof NodeOperationError
+						? error
+						: toNodeApiError(this.getNode(), error, itemIndex);
+
 				if (this.continueOnFail()) {
-					const message = error instanceof Error ? error.message : 'Unknown error';
 					returnData.push({
-						json: { error: message },
+						json: { error: failure.message },
 						pairedItem: itemIndex,
 					});
 					continue;
 				}
 
-				if (error instanceof NodeOperationError) {
-					throw error;
-				}
-
-				throw new NodeApiError(this.getNode(), error as JsonObject, { itemIndex });
+				throw failure;
 			}
 		}
 

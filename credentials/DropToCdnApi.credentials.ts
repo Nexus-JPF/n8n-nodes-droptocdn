@@ -13,7 +13,7 @@ export class DropToCdnApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:../nodes/DropToCdn/droptocdn.svg', dark: 'file:../nodes/DropToCdn/droptocdn.svg' };
 
-	documentationUrl = 'https://github.com/Nexus-JPF/droptocdn/blob/main/docs/integrations/n8n.md';
+	documentationUrl = 'https://droptocdn.com/integrations/n8n';
 
 	properties: INodeProperties[] = [
 		{
